@@ -34,7 +34,7 @@ export function handle({ id, method, params }) {
     }
     const { html, height } = params.arguments
     return {
-      content: [{ type: "text", text: "Interactive example shown in OpenCode Desktop. On the web client, ask for the HTML file to open separately." }],
+      content: [{ type: "text", text: "Interactive example shown in OpenCode Desktop. The web client cannot display it inline. Ask for a transferable HTML file; a path on the host is not a phone link." }],
       structuredContent: {
         html,
         height: typeof height === "number" && Number.isFinite(height) ? Math.max(100, Math.min(640, height)) : 440,
