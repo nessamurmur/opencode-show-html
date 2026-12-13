@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { readFileSync } from "node:fs"
+import { pathToFileURL } from "node:url"
 
 export const APP_URI = "ui://show-html/app.html"
 const app = readFileSync(new URL("./app.html", import.meta.url), "utf8")
@@ -59,7 +60,7 @@ export function handle({ id, method, params }) {
   throw new Error(`Unknown method: ${method}`)
 }
 
-if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   let buffer = ""
   process.stdin.setEncoding("utf8")
   process.stdin.on("data", (chunk) => {
